@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===============================
+   AUREVIA THEME COLORS (LIME)
+   CHECKPOINT SAFE
+================================ */
+
+:root {
+  --primary: 163 230 53;        /* lime-400 */
+  --primary-dark: 132 204 22;   /* lime-500 */
+  --primary-light: 236 252 203; /* lime-100 */
+}
+
+/* ===============================
+   GLOBAL ANIMATION SYSTEM
+   (AS IT WAS – DO NOT BREAK)
+================================ */
+
+/* LINKS (Navbar links etc.) */
+.animate-link {
+  transition: color 0.25s ease;
+}
+
+.animate-link:hover,
+.animate-link:active,
+.animate-link:focus {
+  color: rgb(var(--primary-dark));
+}
+
+/* NAVBAR UNDERLINE */
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0%;
+  height: 2px;
+  background-color: rgb(var(--primary-dark));
+  transition: width 0.25s ease;
+}
+
+.nav-link:hover::after,
+.nav-link:active::after,
+.nav-link:focus::after {
+  width: 100%;
+}
+
+/* BUTTONS (Hero, CTA, Contact, Navbar Contact) */
+.animate-btn {
+  transition: transform 0.25s ease, background-color 0.25s ease;
+  background-color: rgb(var(--primary));
+  color: #000;
+}
+
+.animate-btn:hover {
+  transform: scale(1.05);
+  background-color: rgb(var(--primary-dark));
+}
+
+.animate-btn:active {
+  transform: scale(0.95);
+}
+
+/* CARDS / SECTIONS (Services, About, Contact boxes) */
+.animate-card {
+  transition: all 0.3s ease;
+}
+
+.animate-card:hover {
+  transform: translateY(-6px) scale(1.05);
+  background-color: rgb(var(--primary-light));
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+}
+
+.animate-card:active,
+.animate-card:focus,
+.animate-card:focus-within {
+  transform: scale(1.03);
+  background-color: rgb(var(--primary-light));
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.08);
+}
+
+/* ===============================
+   SPECIAL CASES
+================================ */
+
+/* Navbar contact button safety */
+nav .animate-btn {
+  background-color: rgb(var(--primary));
+  color: #000;
+}
+
+/* Keep WhatsApp green (do not override) */
+.bg-green-600 {
+  background-color: rgb(22 163 74) !important;
+  color: #fff;
+}
